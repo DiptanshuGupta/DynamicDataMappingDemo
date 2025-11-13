@@ -1,0 +1,51 @@
+﻿@model List<Dictionary<string, string>>
+
+<h3>CSV Preview</h3>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            @foreach (var key in Model.First().Keys)
+            {
+                <th>@key</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr>
+                @foreach (var val in row.Values)
+                {
+                    <td>@val</td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+@{
+    var index = 0;
+}
+<form asp-action="LoadToSql" method="post">
+    @foreach (var key in Model.First().Keys)
+    {
+        <div class="row mb-2">
+            <div class="col-md-4">@key</div>
+            <div class="col-md-4">
+                <select name="columns[@index].DataType" class="form-control">
+                    <option>VARCHAR(255)</option>
+                    <option>INT</option>
+                    <option>FLOAT</option>
+                    <option>DATETIME</option>
+                    <option>BIT</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <input type="checkbox" name="columns[@index].IsNullable" /> Nullable
+            </div>
+            <input type="hidden" name="columns[@index].ColumnName" value="@key" />
+        </div>
+        index++;
+    }
+    <button type="submit" class="btn btn-success">Load to SQL</button>
+</form>

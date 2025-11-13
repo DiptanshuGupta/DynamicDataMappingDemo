@@ -1,0 +1,9 @@
+﻿@model DynamicDataMappingDemo.Models.UploadViewModel
+
+<form asp-action="Index" method="post" enctype="multipart/form-data">
+    <label>Table Name:</label>
+    <input asp-for="TableName" class="form-control" />
+    <label>Upload CSV:</label>
+    <input asp-for="CsvFile" type="file" class="form-control" />
+    <button type="submit" class="btn btn-primary mt-2">Upload</button>
+</form>
